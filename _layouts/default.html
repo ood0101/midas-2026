@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ site.description }}">
+  <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="/feed.xml">
+  <style>
+    :root {
+      --ink: #1a1a1a;
+      --ink-soft: #4a4a4a;
+      --ink-faint: #888;
+      --paper: #fafaf6;
+      --rule: #d8d4c8;
+      --accent: #7a3a0a;
+      --accent-soft: #b06a2a;
+      --code-bg: #f1ede2;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ink: #e4e0d4;
+        --ink-soft: #b4b0a4;
+        --ink-faint: #7a7670;
+        --paper: #14130f;
+        --rule: #2e2c25;
+        --accent: #d49a5e;
+        --accent-soft: #b48246;
+        --code-bg: #1f1e18;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    html { font-size: 17px; }
+
+    body {
+      font-family: "Iowan Old Style", "Charter", "Source Serif Pro", Georgia, serif;
+      line-height: 1.65;
+      color: var(--ink);
+      background: var(--paper);
+      max-width: 38rem;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 6rem;
+      font-feature-settings: "kern", "liga", "onum";
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .site-header {
+      margin-bottom: 3rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .site-header a.site-title {
+      font-family: "iA Writer Mono S", "JetBrains Mono", "SF Mono", Menlo, monospace;
+      font-size: 0.85rem;
+      letter-spacing: 0.02em;
+      color: var(--ink-soft);
+      text-decoration: none;
+      border: none;
+    }
+
+    .site-header a.site-title:hover { color: var(--accent); }
+
+    .site-nav {
+      font-family: "iA Writer Mono S", "JetBrains Mono", "SF Mono", Menlo, monospace;
+      font-size: 0.8rem;
+      color: var(--ink-faint);
+    }
+
+    .site-nav a {
+      color: var(--ink-faint);
+      text-decoration: none;
+      border: none;
+      margin-left: 1rem;
+    }
+
+    .site-nav a:hover { color: var(--accent); }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: "Iowan Old Style", "Charter", "Source Serif Pro", Georgia, serif;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--ink);
+      margin: 2.2em 0 0.6em;
+      letter-spacing: -0.005em;
+    }
+
+    h1 {
+      font-size: 1.85rem;
+      margin-top: 0.5em;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      margin-top: 2.6em;
+      padding-top: 0.5em;
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      font-style: italic;
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+
+    h4 {
+      font-size: 1rem;
+      font-style: italic;
+      color: var(--ink-soft);
+    }
+
+    p, ul, ol, blockquote {
+      margin: 0.8em 0;
+    }
+
+    p > em:first-child:last-child,
+    p:has(> em:only-child) {
+      color: var(--ink-soft);
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid var(--accent-soft);
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    a:hover {
+      color: var(--ink);
+      border-bottom-color: var(--ink);
+    }
+
+    strong, b {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    em, i { font-style: italic; }
+
+    blockquote {
+      border-left: 2px solid var(--accent-soft);
+      padding-left: 1.2em;
+      margin-left: 0;
+      color: var(--ink-soft);
+      font-style: italic;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid var(--rule);
+      margin: 2.8em 0;
+    }
+
+    ul, ol { padding-left: 1.4em; }
+    li { margin: 0.3em 0; }
+    li > ul, li > ol { margin: 0.3em 0; }
+
+    code {
+      font-family: "iA Writer Mono S", "JetBrains Mono", "SF Mono", Menlo, monospace;
+      font-size: 0.88em;
+      background: var(--code-bg);
+      padding: 0.1em 0.35em;
+      border-radius: 2px;
+    }
+
+    pre {
+      background: var(--code-bg);
+      padding: 1em 1.2em;
+      overflow-x: auto;
+      border-radius: 3px;
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+
+    pre code {
+      background: none;
+      padding: 0;
+      font-size: inherit;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.4em 0;
+      font-size: 0.92em;
+      font-feature-settings: "tnum";
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.45em 0.6em;
+      border-bottom: 1px solid var(--rule);
+      vertical-align: top;
+    }
+
+    th {
+      font-weight: 600;
+      color: var(--ink-soft);
+      font-size: 0.85em;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--ink-soft);
+    }
+
+    td:first-child { color: var(--ink); }
+
+    .page-footer {
+      margin-top: 5rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--rule);
+      font-family: "iA Writer Mono S", "JetBrains Mono", "SF Mono", Menlo, monospace;
+      font-size: 0.78rem;
+      color: var(--ink-faint);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .page-footer a {
+      color: var(--ink-faint);
+      border: none;
+    }
+
+    .page-footer a:hover { color: var(--accent); }
+
+    @media (max-width: 600px) {
+      html { font-size: 16px; }
+      body { padding: 2rem 1.2rem 4rem; }
+      h1 { font-size: 1.6rem; }
+      h2 { font-size: 1.2rem; }
+      table { font-size: 0.85em; }
+      th, td { padding: 0.4em 0.4em; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a href="{{ '/' | relative_url }}" class="site-title">{{ site.title }}</a>
+    <nav class="site-nav">
+      <a href="{{ '/' | relative_url }}">notes</a>
+      <a href="{{ '/midas_top50_table' | relative_url }}">top 50</a>
+      <a href="{{ '/midas_51_100' | relative_url }}">51—100</a>
+    </nav>
+  </header>
+
+  <main>
+    {{ content }}
+  </main>
+
+  <footer class="page-footer">
+    <span>{{ site.description }}</span>
+    <a href="https://github.com/vanh567/midas-2026">source on github →</a>
+  </footer>
+</body>
+</html>
