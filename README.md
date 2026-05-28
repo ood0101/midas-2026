@@ -2,7 +2,7 @@
 
 Notes on the Forbes 2026 Midas List — what's actually the game.
 
-→ Live site: https://vanh567.github.io/midas-2026/
+→ Live site: https://ood0101.github.io/midas-2026/
 
 ## Contents
 

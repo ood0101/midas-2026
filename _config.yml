@@ -1,7 +1,7 @@
 title: midas 2026
 description: Notes on the Forbes 2026 Midas List — what's actually the game.
-url: ""
-baseurl: ""
+url: "https://ood0101.github.io"
+baseurl: "/midas-2026"
 
 markdown: kramdown
 kramdown:
